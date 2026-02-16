@@ -24,7 +24,7 @@ Panel de administración VPS completo - Version Libre Sin Licencia
 ## Instalación Rápida
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/master/install.sh)
 ```
 
 O manualmente:

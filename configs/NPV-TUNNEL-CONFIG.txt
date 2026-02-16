@@ -59,6 +59,6 @@ SERVICIOS ACTIVOS EN EL VPS
 COMANDO PARA INSTALAR EN OTRO VPS
 ============================================
 
-bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/master/install.sh)
 
 ============================================
