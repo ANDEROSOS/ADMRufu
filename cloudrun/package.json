@@ -1,0 +1,16 @@
+{
+  "name": "cloudrun-deffdrok",
+  "version": "1.0.0",
+  "description": "WebSocket SSH Proxy para VPS - @deffdrokchannel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-proxy": "^1.18.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
