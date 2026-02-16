@@ -1,130 +1,177 @@
-# ADMRufu - Version Libre (Sin Token)
+# ADMRUFUS VPS Panel - ADM CLON
 
-![admrufu_home2](https://user-images.githubusercontent.com/67137156/170579752-e92115d1-9c53-457b-93ea-1539a5d36044.png)
-![admrufu_conf](https://user-images.githubusercontent.com/67137156/170580003-3cc3b607-fe0f-4f3c-bf86-a11b71956def.png)
+Panel de administración VPS completo - Version Libre Sin Licencia
 
-## Info sobre el script
-
-Fork libre de ADMRufu - **Sin validacion de token ni licencia**
-
-Instalacion directa sin necesidad de bot de Telegram.
+**Autor:** @deffdrokchannel
 
 ---
 
-## Instalar ADMRufu (Libre)
+## VPS ADM CLON - Configuración Completa
 
-```bash
-rm -rf install.sh* && wget https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/master/install.sh && chmod 775 install.sh* && ./install.sh* --start
 ```
-
-## Actualizar ADMRufu
-
-```bash
-rm -rf install.sh* && wget https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/master/install.sh && chmod +x install.sh* && ./install.sh* --update
+════════════════════════════════════════════════════════════
+                      @deffdrokchannel
+╔══════════════════════════════════════════════════════════╗
+  S.O:    Debian GNU/Linux 12 (bookworm)
+  IP:     34.19.51.198
+  Panel:  ADMRUFUS VPS - Version Libre
+╚══════════════════════════════════════════════════════════╝
+════════════════════════════════════════════════════════════
 ```
 
 ---
 
-## Cambios en esta version
+## Instalación Rápida
 
-**Version Libre 2024**
-- Eliminada validacion de licencia (install-LIC)
-- No requiere token del bot de Telegram
-- Instalacion directa y libre
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/main/install.sh)
+```
 
----
+O manualmente:
 
-## Historial de Actualizaciones
+```bash
+git clone https://github.com/ANDEROSOS/ADMRufu.git
+cd ADMRufu
+sudo bash install.sh
+```
 
-### 2024-01-16
-1. Nuevo sistema de autenticacion token en linea (aToken)
-2. Nuevo menu de protocolos socks python
-   - Soporte python 2 y 3
-   - Mas opciones para administracion y logs
-3. Fix user HWID muy corto
-
-### 2023-07-29
-1. Stunnel-manager exportado a C++
-   - Port de redireccion manual
-   - Ver ports SSL activos desde el menu
-2. Nuevo sub-menu de protocolos UDP
-   - UDP request, UDP custom, UDP hysteria (udpmod)
-   - Modificar puertos
-   - Modificar rangos iptables
-
-### 2023-06-03
-- Fix usuarios sin internet (beta)
-
-### 2023-05-10
-- Protocolo psiphon agregado
-
-### 2023-04-25
-- Protocolo udp-custom agregado (apps HTTPCustom)
-
-### 2023-04-07
-- UDPserver: opcion de seleccion de IP, deteccion de IP NAT y publica
-
-### 2023-03-31
-- Fix user SSH/TOKEN/HWID: correcion al renovar no da datos
-
-### 2023-01-06
-1. Fix user SSH/TOKEN/HWID: visualizacion en orden alfabetico
-2. Fix bugs renovar usuarios unlock
-
-### 2022-12-24
-- Nuevo script tcpbbr, nucleos mas actuales, instalacion mas segura
-
-### 2022-12-19
-1. Fix code all script SSL
-2. Se inhabilito script bbr
-
-### 2022-12-17
-- Add exclucion de puertos UDP en udpServer
-
-### 2022-11-24
-1. Corregido falla al eliminar host DNS
-2. Se agrego renovacion de usuario v2ray
-
-### 2022-10-24
-1. Fix code (limitador)
-2. Fix code (visualizacion user SSH)
-3. Admin de puertos activos movido a herramientas online
-4. Nueva funcion administracion DNS
-
-### 2022-10-10
-1. Generador de sub-dominios actualizado (online, y mas seguro)
-2. Fix instalador del script
-3. Fix en opcion de actualizacion (muestra detalles de la actualizacion)
+Después ejecuta: `menu`
 
 ---
 
-## Caracteristicas
+## Configuración NPV Tunnel (FUNCIONA 100%)
 
-- SSH/Dropbear
-- SSL/Stunnel
-- OpenVPN
-- V2Ray
-- WireGuard
-- SlowDNS
-- BadVPN/UDPGW
-- Squid Proxy
-- Protocolos UDP (request, custom, hysteria)
-- Psiphon
-- WebSocket
-- Limitador de conexiones
-- Monitor de usuarios
-- Administracion de DNS
+| Campo | Valor |
+|-------|-------|
+| **Protocol** | SSH-TLS-Payload |
+| **SSH Host** | firebase-settings.crashlytics.com |
+| **SSH Port** | 443 |
+| **Udpgw Port** | 7300 |
+| **TLS Version** | TLS 1.2 |
+| **SNI** | firebase-settings.crashlytics.com |
 
----
+### Payload (copiar exacto):
 
-## Repositorio Original
+```
+GET / HTTP/1.1[crlf]Host: cloudrun-deffdrok-1029036414572.us-south1.run.app[crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]x-auth-key: Ecuador2026_Secreto[crlf][crlf]
+```
 
-Basado en [rudi9999/ADMRufu](https://github.com/rudi9999/ADMRufu)
+### Datos SSH:
+- **Usuario:** (crear en panel con `menu` opción 1)
+- **Password:** (el que configures)
 
 ---
 
-## Creditos
+## Cloud Run Configuration
 
-Proyecto original por @Rufu99
+**URL:** `https://cloudrun-deffdrok-1029036414572.us-south1.run.app`
 
-Fork libre por ANDEROSOS
+**Variables de entorno:**
+```
+PROXY_TARGETS=34.19.51.198:80
+KEY_TARGETS=Ecuador2026_Secreto
+```
+
+**Deploy en Cloud Run:**
+```bash
+cd cloudrun
+gcloud run deploy cloudrun-deffdrok \
+    --source . \
+    --region us-south1 \
+    --allow-unauthenticated \
+    --set-env-vars "PROXY_TARGETS=TU_IP:80,KEY_TARGETS=Tu_Clave" \
+    --timeout=300 \
+    --min-instances=1
+```
+
+---
+
+## Funcionalidades del Panel
+
+### [1] Administrar Cuentas (SSH/Dropbear)
+- Crear usuarios SSH
+- Eliminar usuarios
+- Listar usuarios
+- Cambiar contraseñas
+- Renovar usuarios
+- Monitor de conexiones
+
+### [2] Configuración de Protocolos
+- Instalar Dropbear
+- Instalar Stunnel (SSL)
+- Instalar Squid Proxy
+- Instalar BadVPN
+- Instalar WebSocket SSH (Python)
+- Gestionar puertos SSH
+
+### [3] Herramientas Extras
+- Test de velocidad
+- Limpiar logs
+- Optimizador TCP
+- Bloquear BitTorrent
+- Ver uso de disco/memoria
+- Monitor HTOP
+
+### [4] Configuración del Script
+- Cambiar hostname
+- Cambiar zona horaria
+- Reiniciar servicios
+- Ver puertos abiertos
+- Actualizar sistema
+- Información del sistema
+
+---
+
+## Estructura del Proyecto
+
+```
+ADMRufu/
+├── install.sh              # Instalador principal
+├── README.md               # Este archivo
+├── panel/
+│   ├── menu                # Menu principal
+│   ├── module.sh           # Funciones comunes
+│   ├── user.sh             # Gestión de usuarios
+│   ├── services.sh         # Gestión de servicios
+│   ├── extras.sh           # Herramientas extras
+│   ├── config.sh           # Configuración
+│   └── cleanup.sh          # Limpieza de servicios
+├── cloudrun/
+│   ├── server.js           # Proxy WebSocket
+│   ├── package.json        # Dependencias Node.js
+│   ├── Dockerfile          # Container Docker
+│   └── deploy.sh           # Script de deploy
+├── configs/
+│   └── NPV-TUNNEL-CONFIG.txt  # Config NPV Tunnel completa
+└── bin/
+    └── badvpn-udpgw        # Binary BadVPN
+```
+
+---
+
+## Servicios Activos en el VPS
+
+| Servicio | Puerto | Estado |
+|----------|--------|--------|
+| SSH | 22 | Activo |
+| WebSocket Python | 80 | Activo |
+| BadVPN UDPGW | 7300 | Activo |
+
+---
+
+## Requisitos
+
+- Debian/Ubuntu
+- Root access
+- Puertos abiertos: 22, 80, 443, 7300
+
+---
+
+## Licencia
+
+Uso libre - Sin restricciones
+
+## Créditos
+
+- @deffdrokchannel
+- Basado en ADMRufu
