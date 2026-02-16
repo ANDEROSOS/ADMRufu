@@ -1,7 +1,7 @@
 /**
  * Deffdrok CloudRun Proxy
- * WebSocket SSH Proxy para VPS
- * Autor: @deffdrokchannel
+ * Arquitectura optimizada: estabilidad + persistencia + diagnóstico avanzado
+ * Autor: Deffdrok | CTO Edition
  */
 
 const express = require("express");
@@ -47,7 +47,7 @@ proxy.on("proxyReq", (proxyReq) => {
 });
 
 proxy.on("error", (err, req, res) => {
-  log("Error en proxy:", err.message);
+  log("❌ Error en proxy:", err.message);
   if (!res.headersSent) {
     res.writeHead(502, { "Content-Type": "text/plain" });
   }
@@ -68,7 +68,7 @@ app.use((req, res) => {
   if (auth !== key) return res.status(403).send("Forbidden: invalid key");
 
   const target = getNextTarget();
-  log("HTTP ->", target, req.method, req.url);
+  log("📡 HTTP ->", target, req.method, req.url);
   proxy.web(req, res, { target });
 });
 
@@ -81,7 +81,7 @@ server.on("upgrade", (req, socket, head) => {
     return;
   }
   const target = getNextTarget();
-  log("WS Upgrade ->", target);
+  log("🔄 WS Upgrade ->", target);
   proxy.ws(req, socket, head, { target });
 });
 
@@ -94,12 +94,12 @@ function checkBackends() {
       const port = parseInt(url.port || (url.protocol === "https:" ? 443 : 80));
 
       const socket = net.connect({ host, port, timeout: 5000 }, () => {
-        log("Backend activo ->", `${host}:${port}`);
+        log("🟢 Backend activo ->", `${host}:${port}`);
         socket.end();
       });
-      socket.on("error", () => log("Backend no accesible ->", `${host}:${port}`));
+      socket.on("error", () => log("🔴 Backend no accesible ->", `${host}:${port}`));
       socket.on("timeout", () => {
-        log("Timeout backend ->", `${host}:${port}`);
+        log("⏱️ Timeout backend ->", `${host}:${port}`);
         socket.destroy();
       });
     } catch (e) {
@@ -111,7 +111,7 @@ function checkBackends() {
 // --- Arranque del servidor ---
 const port = process.env.PORT || 8080;
 server.listen(port, "0.0.0.0", () => {
-  log("CloudRun Proxy operativo en puerto", port);
+  log("✅ CloudRun Proxy operativo en puerto", port);
   checkBackends();
   setInterval(checkBackends, 30000);
 });
@@ -124,14 +124,14 @@ setInterval(() => {
 // --- Heartbeat global WS ---
 setInterval(() => {
   proxy.emit("ping");
-  log("Keep-Alive frame enviado");
+  log("🔁 Keep-Alive frame enviado");
 }, 20000);
 
 // --- Captura de señales del contenedor ---
 process.on("SIGTERM", () => {
-  log("Recibido SIGTERM — apagando CloudRun limpiamente...");
+  log("🧩 Recibido SIGTERM — apagando CloudRun limpiamente...");
   server.close(() => process.exit(0));
 });
 process.on("uncaughtException", (err) => {
-  log("Excepción no controlada:", err.message);
+  log("⚠️ Excepción no controlada:", err.message);
 });

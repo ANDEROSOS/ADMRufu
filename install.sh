@@ -6,7 +6,7 @@
 # ============================================
 
 INSTALL_DIR="/etc/omux"
-REPO_URL="https://raw.githubusercontent.com/ANDEROSOS/admrufus-vps/main"
+REPO_URL="https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/main"
 
 # Colores
 RED='\033[1;31m'

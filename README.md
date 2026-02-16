@@ -1,38 +1,92 @@
-# ADMRUFUS VPS Panel
+# ADMRUFUS VPS Panel - ADM CLON
 
 Panel de administración VPS completo - Version Libre Sin Licencia
 
 **Autor:** @deffdrokchannel
 
+---
+
+## VPS ADM CLON - Configuración Completa
+
+```
+════════════════════════════════════════════════════════════
+                      @deffdrokchannel
+╔══════════════════════════════════════════════════════════╗
+  S.O:    Debian GNU/Linux 12 (bookworm)
+  IP:     34.19.51.198
+  Panel:  ADMRUFUS VPS - Version Libre
+╚══════════════════════════════════════════════════════════╝
+════════════════════════════════════════════════════════════
+```
+
+---
+
 ## Instalación Rápida
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/admrufus-vps/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/ANDEROSOS/ADMRufu/main/install.sh)
 ```
 
 O manualmente:
 
 ```bash
-git clone https://github.com/ANDEROSOS/admrufus-vps.git
-cd admrufus-vps
+git clone https://github.com/ANDEROSOS/ADMRufu.git
+cd ADMRufu
 sudo bash install.sh
 ```
 
-## Uso
+Después ejecuta: `menu`
 
-Después de instalar, ejecuta:
+---
 
-```bash
-menu
+## Configuración NPV Tunnel (FUNCIONA 100%)
+
+| Campo | Valor |
+|-------|-------|
+| **Protocol** | SSH-TLS-Payload |
+| **SSH Host** | firebase-settings.crashlytics.com |
+| **SSH Port** | 443 |
+| **Udpgw Port** | 7300 |
+| **TLS Version** | TLS 1.2 |
+| **SNI** | firebase-settings.crashlytics.com |
+
+### Payload (copiar exacto):
+
+```
+GET / HTTP/1.1[crlf]Host: cloudrun-deffdrok-1029036414572.us-south1.run.app[crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]x-auth-key: Ecuador2026_Secreto[crlf][crlf]
 ```
 
-o
+### Datos SSH:
+- **Usuario:** (crear en panel con `menu` opción 1)
+- **Password:** (el que configures)
 
-```bash
-omux
+---
+
+## Cloud Run Configuration
+
+**URL:** `https://cloudrun-deffdrok-1029036414572.us-south1.run.app`
+
+**Variables de entorno:**
+```
+PROXY_TARGETS=34.19.51.198:80
+KEY_TARGETS=Ecuador2026_Secreto
 ```
 
-## Funcionalidades
+**Deploy en Cloud Run:**
+```bash
+cd cloudrun
+gcloud run deploy cloudrun-deffdrok \
+    --source . \
+    --region us-south1 \
+    --allow-unauthenticated \
+    --set-env-vars "PROXY_TARGETS=TU_IP:80,KEY_TARGETS=Tu_Clave" \
+    --timeout=300 \
+    --min-instances=1
+```
+
+---
+
+## Funcionalidades del Panel
 
 ### [1] Administrar Cuentas (SSH/Dropbear)
 - Crear usuarios SSH
@@ -66,56 +120,52 @@ omux
 - Actualizar sistema
 - Información del sistema
 
-## Configuración Cloud Run
-
-Para usar con Google Cloud Run, configura las variables:
-
-```
-PROXY_TARGETS=TU_IP_VPS:80
-KEY_TARGETS=Tu_Clave_Secreta
-```
-
-### Payload NPV Tunnel / HTTP Injector
-
-```
-GET / HTTP/1.1[crlf]Host: tu-cloudrun.run.app[crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]x-auth-key: Tu_Clave_Secreta[crlf][crlf]
-```
-
-**Configuración:**
-- Servidor: `tu-cloudrun.run.app`
-- Puerto: `443`
-- SSL: `ON`
-- SNI: `firebase-settings.crashlytics.com`
+---
 
 ## Estructura del Proyecto
 
 ```
-admrufus-vps/
-├── install.sh          # Instalador principal
+ADMRufu/
+├── install.sh              # Instalador principal
+├── README.md               # Este archivo
 ├── panel/
-│   ├── menu            # Menu principal
-│   ├── module.sh       # Funciones comunes
-│   ├── user.sh         # Gestión de usuarios
-│   ├── services.sh     # Gestión de servicios
-│   ├── extras.sh       # Herramientas extras
-│   ├── config.sh       # Configuración
-│   └── cleanup.sh      # Limpieza de servicios
+│   ├── menu                # Menu principal
+│   ├── module.sh           # Funciones comunes
+│   ├── user.sh             # Gestión de usuarios
+│   ├── services.sh         # Gestión de servicios
+│   ├── extras.sh           # Herramientas extras
+│   ├── config.sh           # Configuración
+│   └── cleanup.sh          # Limpieza de servicios
 ├── cloudrun/
-│   ├── server.js       # Proxy WebSocket
-│   ├── package.json    # Dependencias
-│   ├── Dockerfile      # Container
-│   └── deploy.sh       # Script de deploy
+│   ├── server.js           # Proxy WebSocket
+│   ├── package.json        # Dependencias Node.js
+│   ├── Dockerfile          # Container Docker
+│   └── deploy.sh           # Script de deploy
 ├── configs/
-│   └── payload-npvtunnel.txt  # Configuración de payload
+│   └── NPV-TUNNEL-CONFIG.txt  # Config NPV Tunnel completa
 └── bin/
-    └── badvpn-udpgw    # Binary BadVPN
+    └── badvpn-udpgw        # Binary BadVPN
 ```
+
+---
+
+## Servicios Activos en el VPS
+
+| Servicio | Puerto | Estado |
+|----------|--------|--------|
+| SSH | 22 | Activo |
+| WebSocket Python | 80 | Activo |
+| BadVPN UDPGW | 7300 | Activo |
+
+---
 
 ## Requisitos
 
 - Debian/Ubuntu
 - Root access
-- Puertos: 22, 80, 443 (abiertos en firewall)
+- Puertos abiertos: 22, 80, 443, 7300
+
+---
 
 ## Licencia
 
